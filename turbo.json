@@ -11,11 +11,21 @@
       "persistent": true
     },
     "lint": {
-      "dependsOn": ["^lint"]
+      "dependsOn": [
+        "^lint"
+      ],
+      "tags": [
+        "ci"
+      ]
     },
     "test": {
       "dependsOn": ["^build"],
-      "outputs": ["coverage/**"]
+      "outputs": [
+        "coverage/**"
+      ],
+      "tags": [
+        "ci"
+      ]
     },
     "clean": {
       "cache": false

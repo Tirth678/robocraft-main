@@ -1,0 +1,154 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "admin": {
+      "root": "apps/admin",
+      "framework": "vite",
+      "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+    },
+    "api-gateway": {
+      "root": "apps/api-gateway",
+      "framework": "elysia",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "auth-service",
+          "format": "url",
+          "env": "AUTH_SERVICE_URL"
+        },
+        {
+          "type": "service",
+          "service": "inventory-service",
+          "format": "url",
+          "env": "INVENTORY_SERVICE_URL"
+        },
+        {
+          "type": "service",
+          "service": "cart-service",
+          "format": "url",
+          "env": "CART_SERVICE_URL"
+        },
+        {
+          "type": "service",
+          "service": "billing-service",
+          "format": "url",
+          "env": "BILLING_SERVICE_URL"
+        },
+        {
+          "type": "service",
+          "service": "admin-service",
+          "format": "url",
+          "env": "ADMIN_SERVICE_URL"
+        }
+      ]
+    },
+    "auth-service": {
+      "root": "services/auth-service",
+      "framework": "elysia"
+    },
+    "billing-service": {
+      "root": "services/billing-service",
+      "framework": "elysia",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "cart-service",
+          "format": "url",
+          "env": "CART_SERVICE_URL"
+        },
+        {
+          "type": "service",
+          "service": "inventory-service",
+          "format": "url",
+          "env": "INVENTORY_SERVICE_URL"
+        },
+        {
+          "type": "service",
+          "service": "email-service",
+          "format": "url",
+          "env": "EMAIL_SERVICE_URL"
+        }
+      ]
+    },
+    "cart-service": {
+      "root": "services/cart-service",
+      "framework": "elysia",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "inventory-service",
+          "format": "url",
+          "env": "INVENTORY_SERVICE_URL"
+        }
+      ]
+    },
+    "customer-frontend": {
+      "root": "apps/customer-frontend",
+      "framework": "nextjs"
+    },
+    "email-service": {
+      "root": "services/email-service",
+      "framework": "elysia"
+    },
+    "inventory-service": {
+      "root": "services/inventory-service",
+      "framework": "elysia",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "email-service",
+          "format": "url",
+          "env": "EMAIL_SERVICE_URL"
+        }
+      ]
+    },
+    "admin-service": {
+      "root": "services/admin-service",
+      "framework": "elysia"
+    },
+    "web": {
+      "root": "apps/web",
+      "framework": "vite",
+      "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/admin-api/:path*",
+      "destination": { "service": "api-gateway" }
+    },
+    {
+      "source": "/api/:path*",
+      "destination": { "service": "api-gateway" }
+    },
+    {
+      "source": "/inventory/:path*",
+      "destination": { "service": "api-gateway" }
+    },
+    {
+      "source": "/health",
+      "destination": { "service": "api-gateway" }
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": { "service": "admin" }
+    },
+    {
+      "source": "/admin",
+      "destination": { "service": "admin" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "web" }
+    }
+  ],
+  "daemons": {
+    "email-worker": {
+      "root": ".",
+      "entrypoint": "services/email-service/Dockerfile",
+      "instances": {
+        "iad1": 1
+      }
+    }
+  }
+}

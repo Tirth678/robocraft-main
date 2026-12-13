@@ -135,8 +135,11 @@ const app = new Elysia()
         error: msg,
       };
     }
-  })
+  });
 
-  .listen(port);
+if (!process.env.VERCEL) {
+  app.listen(port);
+  console.log(`Auth service running at http://localhost:${port}`);
+}
 
-console.log(`Auth service running at http://localhost:${app.server?.port}`);
+export default app;

@@ -906,10 +906,14 @@ const app = new Elysia()
         }),
       },
     };
-  })
-  .listen(port);
+  });
 
-console.log(`Billing service running at http://localhost:${app.server?.port} (${paymentMode})`);
+if (!process.env.VERCEL) {
+  app.listen(port);
+  console.log(`Billing service running at http://localhost:${port} (${paymentMode})`);
+}
+
+export default app;
 
 /**
  * Object-storage keys are resolved through the storefront's inventory proxy so

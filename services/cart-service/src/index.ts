@@ -330,7 +330,11 @@ const app = new Elysia()
 
     await writeCart(user.sub, []);
     return { success: true, data: { cleared: true } };
-  })
-  .listen(port);
+  });
 
-console.log(`Cart service running at http://localhost:${app.server?.port}`);
+if (!process.env.VERCEL) {
+  app.listen(port);
+  console.log(`Cart service running at http://localhost:${port}`);
+}
+
+export default app;

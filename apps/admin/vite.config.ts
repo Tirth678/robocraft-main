@@ -11,6 +11,7 @@ import path from "path";
  * session cookie that only admin-service can mint.
  */
 export default defineConfig(() => ({
+  base: "/admin/",
   server: {
     host: "::",
     port: 8082,

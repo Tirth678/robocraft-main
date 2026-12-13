@@ -2103,8 +2103,11 @@ const app = new Elysia()
         'content-disposition': `attachment; filename="${sanitizeFileName(row.file_name)}"`,
       },
     });
-  })
-  // ROUTES_ANCHOR
-  .listen(port);
+  });
 
-console.log(`Inventory service running at http://localhost:${app.server?.port}`);
+if (!process.env.VERCEL) {
+  app.listen(port);
+  console.log(`Inventory service running at http://localhost:${port}`);
+}
+
+export default app;

@@ -378,10 +378,13 @@ const app = new Elysia()
       set.status = 500;
       return { success: false, error: 'Failed to queue email' };
     }
-  })
-  .listen(port);
+  });
 
-console.log(`Email service running at http://localhost:${app.server?.port}`);
+if (!process.env.VERCEL) {
+  app.listen(port);
+  console.log(`Email service running at http://localhost:${port}`);
+}
+
 console.log(`BullMQ email worker started with Redis: ${redisUrl}`);
 console.log(`[EMAIL] Sending from: ${emailFrom}`);
 if (redirectTo) {
@@ -402,3 +405,5 @@ process.on('SIGTERM', async () => {
   await redis.quit();
   process.exit(0);
 });
+
+export default app;

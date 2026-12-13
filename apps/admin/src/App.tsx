@@ -15,7 +15,7 @@ import InventoryAdminPage from "@/pages/InventoryAdminPage";
  * authorization boundary.
  */
 const App = () => (
-  <BrowserRouter>
+  <BrowserRouter basename="/admin">
     <AdminAuthProvider>
       <Routes>
         <Route path="/login" element={<AdminLoginPage />} />
@@ -28,7 +28,7 @@ const App = () => (
           }
         />
         <Route
-          path="/admin/products"
+          path="/products"
           element={
             <RequireAdmin>
               <AdminProductsPage />
@@ -36,7 +36,7 @@ const App = () => (
           }
         />
         <Route
-          path="/admin/pre-orders"
+          path="/pre-orders"
           element={
             <RequireAdmin>
               <AdminPreOrdersPage />
@@ -44,7 +44,7 @@ const App = () => (
           }
         />
         <Route
-          path="/admin/pre-orders/:id"
+          path="/pre-orders/:id"
           element={
             <RequireAdmin>
               <AdminPreOrdersPage />
@@ -52,7 +52,7 @@ const App = () => (
           }
         />
         <Route
-          path="/admin/sales"
+          path="/sales"
           element={
             <RequireAdmin>
               <AdminSalesPage />
@@ -60,7 +60,7 @@ const App = () => (
           }
         />
         <Route
-          path="/admin/inventory"
+          path="/inventory"
           element={
             <RequireAdmin>
               <InventoryAdminPage />

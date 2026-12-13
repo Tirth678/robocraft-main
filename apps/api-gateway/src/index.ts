@@ -207,7 +207,11 @@ const app = new Elysia()
         error: `${route.service} is unreachable`,
       };
     }
-  })
-  .listen(port);
+  });
 
-console.log(`API gateway running at http://localhost:${app.server?.port}`);
+if (!process.env.VERCEL) {
+  app.listen(port);
+  console.log(`API gateway running at http://localhost:${port}`);
+}
+
+export default app;

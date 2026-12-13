@@ -149,7 +149,7 @@ const AdminDashboardContent = () => {
                 <AlertTriangle size={14} className="text-yellow-400" /> Needs restock
               </h2>
               <button
-                onClick={() => navigate("/admin/inventory")}
+                onClick={() => navigate("/inventory")}
                 className="flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-purple-300"
               >
                 Manage <ArrowUpRight size={12} />
@@ -187,7 +187,7 @@ const AdminDashboardContent = () => {
                 <Activity size={14} className="text-blue-400" /> Recent movements
               </h2>
               <button
-                onClick={() => navigate("/admin/products")}
+                onClick={() => navigate("/products")}
                 className="flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-purple-300"
               >
                 Products <ArrowUpRight size={12} />

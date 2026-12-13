@@ -1214,6 +1214,9 @@ await ensureSchema();
 await seedAdminFromEnv();
 await pruneExpiredSessions();
 
-app$.listen(PORT);
+if (!process.env.VERCEL) {
+  app$.listen(PORT);
+  console.log(`[ADMIN] admin-service listening on :${PORT}`);
+}
 
-console.log(`[ADMIN] admin-service listening on :${PORT}`);
+export default app$;

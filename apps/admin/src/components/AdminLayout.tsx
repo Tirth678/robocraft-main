@@ -18,12 +18,11 @@ import { toast } from "sonner";
 // Admin navigation matches the allowed admin links. Authentication is the
 // admin-service cookie session; no hardcoded backend users.
 const adminLinks = [
-  // The dashboard route is `/` (see App.tsx); `/admin` only redirects here.
   { label: "Dashboard", href: "/", icon: LayoutDashboard },
-  { label: "Products", href: "/admin/products", icon: Package },
-  { label: "Pre-Orders", href: "/admin/pre-orders", icon: ShoppingBag },
-  { label: "Inventory", href: "/admin/inventory", icon: Warehouse },
-  { label: "Sales", href: "/admin/sales", icon: TrendingUp },
+  { label: "Products", href: "/products", icon: Package },
+  { label: "Pre-Orders", href: "/pre-orders", icon: ShoppingBag },
+  { label: "Inventory", href: "/inventory", icon: Warehouse },
+  { label: "Sales", href: "/sales", icon: TrendingUp },
 ];
 
 interface AdminLayoutProps {

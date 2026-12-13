@@ -4,6 +4,8 @@
     "admin": {
       "root": "apps/admin",
       "framework": "vite",
+      "installCommand": "bun install --frozen-lockfile",
+      "buildCommand": "bun run build",
       "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
     },
     "api-gateway": {

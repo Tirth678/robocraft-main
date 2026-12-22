@@ -117,6 +117,13 @@
   }
 }
 
+/* Refined, editorial home-page treatment. Keep component behavior and commerce flows intact. */
+.rc-hero { background: #08090b; }
+.rc-hero-image { object-position: center 43%; }
+.rc-hero-shade { background: linear-gradient(180deg, rgba(0,0,0,.26) 0%, rgba(0,0,0,.08) 40%, rgba(0,0,0,.60) 100%); }
+#root { overflow-x: clip; }
+#kits, #products { scroll-margin-top: 5rem; }
+
 /* Scrollbar hiding for horizontal scrolls */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

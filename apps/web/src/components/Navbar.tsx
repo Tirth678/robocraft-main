@@ -15,7 +15,6 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { totalItems, setIsOpen } = useCart();
   const navigate = useNavigate();
@@ -23,24 +22,7 @@ const Navbar = () => {
   const { isAuthenticated, logout, user } = useAuth();
 
   const isHome = location.pathname === "/";
-  const shouldShowSolid = scrolled || !isHome;
-
-  useEffect(() => {
-    let frame = 0;
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 60);
-        frame = 0;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
+  const shouldShowSolid = true;
 
   useEffect(() => {
     document.body.classList.toggle("overflow-hidden", mobileOpen);
@@ -124,7 +106,7 @@ const Navbar = () => {
             : "bg-transparent"
         }`}
       >
-        <div className="container mx-auto px-6 flex items-center justify-between h-16 md:h-20">
+        <div className="container mx-auto px-6 flex items-center justify-between h-12 md:h-12">
           <button
             onClick={() => navigate("/")}
             className={`font-display text-xl md:text-2xl font-black tracking-tight transition-colors flex items-center gap-2 ${

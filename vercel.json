@@ -111,6 +111,8 @@
     "web": {
       "root": "apps/web",
       "framework": "vite",
+      "installCommand": "bun install --frozen-lockfile",
+      "buildCommand": "bun run build",
       "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
     }
   },

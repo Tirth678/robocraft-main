@@ -13,18 +13,12 @@
     "lint": {
       "dependsOn": [
         "^lint"
-      ],
-      "tags": [
-        "ci"
       ]
     },
     "test": {
       "dependsOn": ["^build"],
       "outputs": [
         "coverage/**"
-      ],
-      "tags": [
-        "ci"
       ]
     },
     "clean": {
